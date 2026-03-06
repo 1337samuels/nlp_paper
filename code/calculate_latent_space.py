@@ -203,7 +203,6 @@ def main():
     num_added_toks = tokenizer_decoder.add_special_tokens(special_tokens_dict)
     print('We have added', num_added_toks, 'tokens to GPT2')
     args.dataset = 'snli'
-    args.use_philly = False
     # Notice: resize_token_embeddings expect to receive the full size of the new vocabulary, i.e. the length of the tokenizer.
     model_decoder.resize_token_embeddings(len(tokenizer_decoder))
     assert tokenizer_decoder.pad_token == '<PAD>'
