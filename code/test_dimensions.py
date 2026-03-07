@@ -168,7 +168,6 @@ def evaluate_latent_space(args, model_encoder, model_decoder, encoder_tokenizer,
 
 def calc_rec(model_encoder, model_decoder, eval_dataloader, encoder_tokenizer, decoder_tokenizer, generator, args, ns=1):
 
-    count = 0
     result = dict()
     for batch in tqdm(eval_dataloader, desc="Evaluating recontruction"):
 
