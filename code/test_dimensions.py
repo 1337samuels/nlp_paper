@@ -337,7 +337,7 @@ def main():
     logger.info("Evaluate the following checkpoints: %s", checkpoints)
 
     # Load a trained Encoder model and vocabulary that you have fine-tuned
-    encoder_config_class, encoder_model_class, encoder_tokenizer_class = MODEL_CLASSES[
+    _, encoder_model_class, encoder_tokenizer_class = MODEL_CLASSES[
         args.encoder_model_type]
     model_encoder = encoder_model_class.from_pretrained(
         output_encoder_dir, latent_size=args.latent_size)
@@ -352,7 +352,7 @@ def main():
         args.block_size, tokenizer_encoder.max_len_single_sentence)
 
     # Load a trained Decoder model and vocabulary that you have fine-tuned
-    decoder_config_class, decoder_model_class, decoder_tokenizer_class = MODEL_CLASSES[
+    _, decoder_model_class, decoder_tokenizer_class = MODEL_CLASSES[
         args.decoder_model_type]
     model_decoder = decoder_model_class.from_pretrained(
         output_decoder_dir, latent_size=args.latent_size)
