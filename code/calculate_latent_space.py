@@ -9,13 +9,10 @@ from tqdm import tqdm
 import argparse
 import logging
 import os
-import sys
 from collections import defaultdict
 
 import numpy as np
 import torch
-
-sys.path.insert(0, os.path.join(os.path.basename(__file__), 'code'))
 
 
 logging.basicConfig(format='%(asctime)s - %(levelname)s - %(name)s -   %(message)s',
