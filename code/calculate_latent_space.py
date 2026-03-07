@@ -165,10 +165,7 @@ def main():
 
     output_encoder_dir = os.path.join(
         args.checkpoint_dir, 'checkpoint-encoder-{}'.format(global_step))
-    output_decoder_dir = os.path.join(
-        args.checkpoint_dir, 'checkpoint-decoder-{}'.format(global_step))
-    checkpoints = [[output_encoder_dir, output_decoder_dir]]
-    logger.info("Evaluate the following checkpoints: %s", checkpoints)
+    logger.info("Evaluate the following checkpoints: %s", [output_encoder_dir])
     model_classes = get_model_classes()
     # Load a trained Encoder model and vocabulary that you have fine-tuned
     _, encoder_model_class, encoder_tokenizer_class = model_classes[
@@ -185,14 +182,11 @@ def main():
     args.block_size = min(
         args.block_size, tokenizer_encoder.max_len_single_sentence)
 
-    # Load a trained Decoder model and vocabulary that you have fine-tuned
-    _, decoder_model_class, decoder_tokenizer_class = model_classes[
+    # Load a trained Decoder tokenizer
+    _, _, decoder_tokenizer_class = model_classes[
         args.decoder_model_type]
-    model_decoder = decoder_model_class.from_pretrained(
-        output_decoder_dir, latent_size=args.latent_size)
     tokenizer_decoder = decoder_tokenizer_class.from_pretrained(
         args.decoder_tokenizer_name if args.decoder_tokenizer_name else args.decoder_model_name_or_path, do_lower_case=True)
-    model_decoder.to(args.device)
     if args.block_size <= 0:
         # Our input block size will be the max possible for the model
         args.block_size = tokenizer_decoder.max_len_single_sentence
@@ -204,8 +198,6 @@ def main():
     print('We have added', num_added_toks, 'tokens to GPT2')
     args.dataset = 'snli'
     args.use_philly = False
-    # Notice: resize_token_embeddings expect to receive the full size of the new vocabulary, i.e. the length of the tokenizer.
-    model_decoder.resize_token_embeddings(len(tokenizer_decoder))
     assert tokenizer_decoder.pad_token == '<PAD>'
 
     results = evaluate_latent_space(
