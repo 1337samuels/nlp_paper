@@ -29,9 +29,6 @@ from utils import (TextDataset_Split,
                    TextDataset_2Tokenizers, BucketingDataLoader)
 
 
-import pdb
-
-
 logging.basicConfig(format='%(asctime)s - %(levelname)s - %(name)s -   %(message)s',
                     datefmt='%m/%d/%Y %H:%M:%S',
                     level=logging.INFO)
@@ -126,7 +123,6 @@ def sample_sequence_conditional(model, length, context, past=None, num_samples=1
                 F.softmax(filtered_logits, dim=-1), num_samples=1)
             generated = torch.cat((generated, next_token.unsqueeze(0)), dim=1)
 
-            # pdb.set_trace()
             if next_token.unsqueeze(0)[0, 0].item() == decoder_tokenizer.encode('<EOS>')[0]:
                 break
 
@@ -172,7 +168,6 @@ def calc_rec(model_encoder, model_decoder, eval_dataloader, encoder_tokenizer, d
     result = dict()
     for batch in tqdm(eval_dataloader, desc="Evaluating recontruction"):
 
-        # pdb.set_trace()
         x0, x1, x_lengths = batch
 
         max_len_values, _ = x_lengths.max(0)
