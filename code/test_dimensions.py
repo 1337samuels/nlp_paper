@@ -292,10 +292,6 @@ def main():
     parser.add_argument("--max_seq_length", default=512, type=int,
                         help="Optional input sequence length before tokenization. The sequence will be dropped if it is longer the max_seq_length")
 
-    # Variational auto-encoder
-    parser.add_argument("--nz", default=32, type=int,
-                        help="Latent space dimension.")
-
     parser.add_argument("--prompt", type=str, default="")
     parser.add_argument("--length", type=int, default=20)
     parser.add_argument("--temperature", type=float, default=1.0)
