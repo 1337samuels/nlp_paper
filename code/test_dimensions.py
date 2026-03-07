@@ -27,8 +27,7 @@ from func import BertForLatentConnector, BertTokenizer
 
 from collections import defaultdict
 from modules import VAE
-from utils import (TextDataset_Split,
-                   TextDataset_2Tokenizers, BucketingDataLoader)
+from utils import BucketingDataLoader
 
 
 import pdb
@@ -50,16 +49,6 @@ def set_seed(args):
     torch.manual_seed(args.seed)
     if args.n_gpu > 0:
         torch.cuda.manual_seed_all(args.seed)
-
-
-def load_and_cache_examples(args, tokenizer, evaluate=False):
-    if isinstance(tokenizer, list):
-        dataset = TextDataset_2Tokenizers(
-            tokenizer, args, file_path=args.eval_data_file if evaluate else args.train_data_file, block_size=args.block_size)
-    else:
-        dataset = TextDataset_Split(
-            tokenizer, args, file_path=args.eval_data_file if evaluate else args.train_data_file, block_size=args.block_size)
-    return dataset
 
 
 def build_dataload_and_cache_examples(args, tokenizer, evaluate=False):
